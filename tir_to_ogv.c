@@ -42,6 +42,11 @@ FILE* tir_to_ogv(uint8_t* source, int flen) {
     while ( (oggs = oggs_locs[oggs_ct]) != -1 ) {
         int oggs_len = oggs_lens[oggs_ct]-7;
         oggs += 7;
+        if ( oggs_len < 28 ) {
+            oggs_ct++;
+printf("%x\n",oggs);
+            continue;
+        }
         uint8_t frame_id = source[oggs-1];
         uint8_t* serial = &source[oggs+8];
         int seq_index = 0;

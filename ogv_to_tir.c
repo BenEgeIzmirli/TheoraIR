@@ -60,6 +60,10 @@ char* page_type;
     for ( int i=0 ; i<num_OggS ; i++ ) {
         uint8_t* page_base = &source[OggS_locs[i]];
         uint8_t num_pagelen_bytes = page_base[26];
+if ( ! num_pagelen_bytes ) {
+printf("No data in this page...??????\n");
+exit(-1);
+}
         uint8_t* data_base = &page_base[27+num_pagelen_bytes];
         uint8_t* serial = &page_base[14];
         fputs("_OGGS_",new);
@@ -83,16 +87,29 @@ default:
         }
         int frame_len = 0;
         int num_frames = 0;
+        int print_last = 0;
         for ( int j=0 ; j<num_pagelen_bytes ; j++ ) {
             frame_len += page_base[27+j];
+//printf("%2x ",page_base[27+j]);
             if ( page_base[27+j] < 0xff ) {
                 fputs("_FRAME_",new);
                 num_frames++;
                 for ( frame_len ; frame_len>0 ; frame_len-- ) {
                     fputc(*(data_base++),new);
                 }
+                print_last = 0;
+            } else {
+                print_last = 1;
             }
         }
+        if ( print_last ) {
+            fputs("_FRAME_",new);
+            num_frames++;
+            for ( frame_len ; frame_len > 0 ; frame_len -- ) {
+                fputc(*(data_base++),new);
+            }
+        }
+//printf("\n");
 if ( VERBOSE ) {
 printf("Found OggS page:\n");
 printf("   - %s\n",page_type);

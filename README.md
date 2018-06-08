@@ -1,5 +1,7 @@
 # TheoraIR
 
+To hit the ground running, you can use the back\_forth.sh script to compile the contents of this directory, and convert the provided OGV file to TIR and back to OGV, as a test. These files can be found as /tmp/out.tir and /tmp/out.ogv.
+
 ## fix_checksums
 This is a program that takes an ogg file, and fixes all of its checksum values. I made this because when fuzzing, the coverage is very very lame if you don't fix the checksums, as any change goes down the "invalid checksum" path. This currently needs to be updated to support files with more than 16 ogg pages.
 

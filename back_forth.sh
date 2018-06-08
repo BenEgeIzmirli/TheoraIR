@@ -9,4 +9,4 @@ fi
 make
 ./ogv_to_tir $1
 ./tir_to_ogv /tmp/out.tir
-cp /tmp/out.ogv /var/www/html/files/
+make clean
