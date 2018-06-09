@@ -107,6 +107,9 @@ default:
         }
         i++;
     }
+    if ( i == 0 ) {
+        num_segments = 1;
+    }
 
     int size = (total_data_size+27+num_segments)*sizeof(uint8_t);
     uint8_t* s = (uint8_t*)malloc(size);
@@ -161,6 +164,10 @@ default:
         }
         s[retlen++] = this_byte;
         i++;
+    }
+    if ( i == 0 ) {
+        s[retlen++] = 0;
+        s[retlen++] = 0;
     }
 
     i=0;
@@ -217,11 +224,13 @@ int* get_frame_lens(int* frame_locs, int flen) {
     while ( frame_locs[++num_frames] != -1 );
 
     int* frame_lens = (int*)malloc((num_frames+1)*sizeof(int));
-    for ( int i=0 ; i<num_frames-1 ; i++ ) {
-        frame_lens[i] = frame_locs[i+1]-frame_locs[i];
+    if ( num_frames ) {
+        for ( int i=0 ; i<num_frames-1 ; i++ ) {
+            frame_lens[i] = frame_locs[i+1]-frame_locs[i];
 //printf("%u: %u - %u = %u\n",i,frame_locs[i+1],frame_locs[i],frame_lens[i]);
+        }
+        frame_lens[num_frames-1] = flen-frame_locs[num_frames-1];
     }
-    frame_lens[num_frames-1] = flen-frame_locs[num_frames-1];
 //printf("%d\n",frame_lens[num_frames-1]);
     frame_lens[num_frames] = -1;
     return frame_lens;
