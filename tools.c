@@ -221,7 +221,9 @@ int* get_str_indices(uint8_t* haystack, int flen, uint8_t* needle) {
 
 int* get_frame_lens(int* frame_locs, int flen) {
     int num_frames = 0;
-    while ( frame_locs[++num_frames] != -1 );
+    while ( frame_locs[num_frames] != -1 ) {
+        num_frames++;
+    }
 
     int* frame_lens = (int*)malloc((num_frames+1)*sizeof(int));
     if ( num_frames ) {
