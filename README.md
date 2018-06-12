@@ -1,6 +1,12 @@
 # TheoraIR
 
-To hit the ground running, you can use the back\_forth.sh script to compile the contents of this directory, and convert the provided OGV file to TIR and back to OGV, as a test. These files can be found as /tmp/out.tir and /tmp/out.ogv.
+The Ogg container format is intrinsically immune to fuzzing, due to:
+- checksum validation of all ogg pages prevents bitflipping
+- each ogg page can hold multiple data frames laid back-to-back, but it is prohibitively difficult to identify the start of an Ogg Theora data frame given just the binary data contained within a single ogg page. This prevents any fuzzing techniques that modify the length of a data frame.
+
+To address this, I've created an experimental new Ogg Theora container format, which I've called Theora Intermediate Representation, or TheoraIR. This format abstracts away from the validation constraints imposed by the Ogg container format, and simply holds a number of raw Theora data frames and associated Ogg metadata in an easy-to-parse format. This allows coverage-guided fuzzers to modify the Theora datastream at will without causing Ogg validation failures which confuse genetic algorithms and decrease coverage.
+
+To hit the ground running, you can use the back\_forth.sh script. It is used by supplying it a single OGV file. It will convert this Ogg Theora file to TheoraIR and place that file in /tmp/out.tir. It will then convert that TheoraIR file back to OGV and place the new OGV file in /tmp/out.ogv.
 
 ## fix_checksums
 This is a program that takes an ogg file, and fixes all of its checksum values. I made this because when fuzzing, the coverage is very very lame if you don't fix the checksums, as any change goes down the "invalid checksum" path. This currently needs to be updated to support files with more than 16 ogg pages.
