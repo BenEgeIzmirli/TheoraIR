@@ -7,6 +7,6 @@ then
 fi
 
 make
-./ogv_to_tir $1
-./tir_to_ogv /tmp/out.tir
+./ogg_to_oir $1
+./oir_to_ogg /tmp/out.oir
 make clean
